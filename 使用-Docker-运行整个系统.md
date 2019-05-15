@@ -43,7 +43,7 @@ services:
     container_name: freshfoodstore-fe
     volumes:
       - "./nginx.conf:/etc/nginx/conf.d/default.conf"   # 映射新的配置文件
-      - "img:/usr/share/nginx/html/img"   # 映射新的配置文件
+      - "./data/img:/usr/share/nginx/html/img"   # 映射 img 路径
     ports:
       - 5000:80       # 映射端口
     networks:
@@ -53,7 +53,7 @@ services:
     container_name: freshfoodstore-be
     volumes:
       - ./application.properties:/config/application.properties   # 映射 application.properties
-      - img:/img       # 映射 img 路径
+      - ./data/img:/img       # 映射 img 路径
     networks:
       - net
       - mysql_default     # 根据情况设置数据库，这里是连入数据库所在的 network
@@ -63,8 +63,6 @@ networks:
   net:
   mysql_default:
     external: true
-volumes:
-  img: ./data/img/
 ```
 
 之后运行 `docker-compose up -d` 即可。
